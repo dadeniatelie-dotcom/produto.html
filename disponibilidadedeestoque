@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Consulta de Produto</title>
+</head>
+<body>
+  <h1>Consulta de Produto</h1>
+  <div id="conteudo">Carregando...</div>
+
+  <script>
+    // Pega o ID do produto da URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const produtoID = urlParams.get('id');
+
+    if(!produtoID){
+      document.getElementById('conteudo').innerHTML = "<p>Nenhum produto especificado.</p>";
+    } else {
+      // URL do seu Web App do Google Apps Script
+      const webAppURL = AKfycbxnQkOALyuwfRLdBkvuMmLZB0g9ZgQ8o9IJadjrVB5WE5GMjX_RbdOsUpmFZA4d0bhTVg;
+
+      // Faz requisição para o Web App
+      fetch(webAppURL + "?id=" + produtoID)
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('conteudo').innerHTML = data;
+        })
+        .catch(err => {
+          document.getElementById('conteudo').innerHTML = "<p>Erro ao carregar o produto.</p>";
+          console.error(err);
+        });
+    }
+  </script>
+</body>
+</html>
